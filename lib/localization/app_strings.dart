@@ -26,9 +26,9 @@ class AppStrings {
       'language_desc': 'Uygulama arayüzü için tercih ettiğiniz dili seçin.',
       'about': 'Hakkında',
       'about_desc':
-          'Wixtory Player; telefonunuzdaki yerel MP3 müzik ve MP4 video dosyalarını TikTok benzeri dikey ve sonsuz döngülü bir akışta oynatan modern bir medya oynatıcıdır.',
+          'Wixtory Player; telefonunuzdaki yerel MP3 müzik ve MP4 video dosyalarını akıcı, dikey ve sonsuz döngülü bir akışta oynatan modern bir medya oynatıcıdır.',
       'about_description':
-          'Wixtory Player; telefonunuzdaki yerel MP3 müzik ve MP4 video dosyalarını TikTok benzeri dikey ve sonsuz döngülü bir akışta oynatan modern bir medya oynatıcıdır.',
+          'Wixtory Player; telefonunuzdaki yerel MP3 müzik ve MP4 video dosyalarını akıcı, dikey ve sonsuz döngülü bir akışta oynatan modern bir medya oynatıcıdır.',
       'version': 'Sürüm',
       'developer': 'Geliştirici',
       'developer_name': 'Wixtory Software & Digital Technologies',
@@ -141,9 +141,9 @@ class AppStrings {
       'language_desc': 'Choose your preferred language for the interface.',
       'about': 'About',
       'about_desc':
-          'Wixtory Player is a modern media player that plays your local MP3 music and MP4 video files in an infinite TikTok-style vertical reel stream.',
+          'Wixtory Player is a modern media player that plays your local MP3 music and MP4 video files in a fluid, infinite vertical stream.',
       'about_description':
-          'Wixtory Player is a modern media player that plays your local MP3 music and MP4 video files in an infinite TikTok-style vertical reel stream.',
+          'Wixtory Player is a modern media player that plays your local MP3 music and MP4 video files in a fluid, infinite vertical stream.',
       'version': 'Version',
       'developer': 'Developer',
       'developer_name': 'Wixtory Software & Digital Technologies',
@@ -256,9 +256,9 @@ class AppStrings {
       'language_desc': 'Wählen Sie Ihre bevorzugte Sprache für die Benutzeroberfläche.',
       'about': 'Über die App',
       'about_desc':
-          'Wixtory Player ist ein moderner Mediaplayer, der Ihre lokalen MP3- und MP4-Dateien in einem endlosen vertikalen TikTok-Reel-Feed abspielt.',
+          'Wixtory Player ist ein moderner Mediaplayer, der Ihre lokalen MP3- und MP4-Dateien in einem endlosen, flüssigen vertikalen Feed abspielt.',
       'about_description':
-          'Wixtory Player ist ein moderner Mediaplayer, der Ihre lokalen MP3- und MP4-Dateien in einem endlosen vertikalen TikTok-Reel-Feed abspielt.',
+          'Wixtory Player ist ein moderner Mediaplayer, der Ihre lokalen MP3- und MP4-Dateien in einem endlosen, flüssigen vertikalen Feed abspielt.',
       'version': 'Version',
       'developer': 'Entwickler',
       'developer_name': 'Wixtory Software & Digital Technologies',
@@ -371,9 +371,9 @@ class AppStrings {
       'language_desc': 'Seleziona la tua lingua preferita per l\'interfaccia.',
       'about': 'Informazioni',
       'about_desc':
-          'Wixtory Player è un moderno riproduttore che riproduce i tuoi brani MP3 e video MP4 locali in un feed verticale infinito stile TikTok.',
+          'Wixtory Player è un moderno riproduttore che riproduce i tuoi brani MP3 e video MP4 locali in un feed verticale infinito e fluido.',
       'about_description':
-          'Wixtory Player è un moderno riproduttore che riproduce i tuoi brani MP3 e video MP4 locali in un feed verticale infinito stile TikTok.',
+          'Wixtory Player è un moderno riproduttore che riproduce i tuoi brani MP3 e video MP4 locali in un feed verticale infinito e fluido.',
       'version': 'Versione',
       'developer': 'Sviluppatore',
       'developer_name': 'Wixtory Software & Digital Technologies',
@@ -486,9 +486,9 @@ class AppStrings {
       'language_desc': 'Sélectionnez votre langue préférée pour l\'interface.',
       'about': 'À propos',
       'about_desc':
-          'Wixtory Player est un lecteur multimédia moderne qui lit vos fichiers MP3 et MP4 locaux dans un flux vertical infini façon TikTok.',
+          'Wixtory Player est un lecteur multimédia moderne qui lit vos fichiers MP3 et MP4 locaux dans un flux vertical infini et fluide.',
       'about_description':
-          'Wixtory Player est un lecteur multimédia moderne qui lit vos fichiers MP3 et MP4 locaux dans un flux vertical infini façon TikTok.',
+          'Wixtory Player est un lecteur multimédia moderne qui lit vos fichiers MP3 et MP4 locaux dans un flux vertical infini et fluide.',
       'version': 'Version',
       'developer': 'Développeur',
       'developer_name': 'Wixtory Software & Digital Technologies',
