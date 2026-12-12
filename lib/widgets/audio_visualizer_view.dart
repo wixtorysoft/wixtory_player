@@ -1,6 +1,9 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../localization/app_strings.dart';
 import '../models/video_item.dart';
+import '../state/video_feed_provider.dart';
 import '../theme/app_colors.dart';
 
 class AudioVisualizerView extends StatefulWidget {
@@ -66,6 +69,7 @@ class _AudioVisualizerViewState extends State<AudioVisualizerView>
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final vinylRadius = size.width * 0.32;
+    final lang = Provider.of<VideoFeedProvider>(context).currentLanguage;
 
     return Container(
       width: double.infinity,
@@ -225,7 +229,7 @@ class _AudioVisualizerViewState extends State<AudioVisualizerView>
                   const Icon(Icons.headphones_rounded, color: AppColors.tiktokCyan, size: 16),
                   const SizedBox(width: 8),
                   Text(
-                    'SES AKIŞI • ${widget.video.fileExtension}',
+                    '${AppStrings.get('audio_stream', lang)} • ${widget.video.fileExtension}',
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,

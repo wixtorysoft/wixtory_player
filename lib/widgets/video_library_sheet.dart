@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../localization/app_strings.dart';
 import '../state/video_feed_provider.dart';
 import '../theme/app_colors.dart';
 import 'playlist_manager_sheet.dart';
@@ -30,6 +31,7 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<VideoFeedProvider>(context);
+    final lang = provider.currentLanguage;
 
     // Filter current playlist items by sub-filter and search query
     final items = provider.videos.where((item) {
@@ -70,16 +72,16 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Medya Akış Listesi',
-                        style: TextStyle(
+                      Text(
+                        AppStrings.get('media_feed_list', lang),
+                        style: const TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
                       ),
                       Text(
-                        'Liste: ${provider.activePlaylist?.name ?? "Tümü"}',
+                        '${AppStrings.get('playlist_label', lang)} ${provider.activePlaylist?.name ?? AppStrings.get('all', lang)}',
                         style: const TextStyle(fontSize: 11, color: AppColors.tiktokCyan),
                       ),
                     ],
@@ -105,7 +107,7 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
                     );
                   },
                   icon: const Icon(Icons.queue_music_rounded, size: 16, color: AppColors.tiktokCyan),
-                  label: const Text('Listeler', style: TextStyle(fontSize: 12)),
+                  label: Text(AppStrings.get('playlists', lang), style: const TextStyle(fontSize: 12)),
                 ),
                 const SizedBox(width: 6),
                 IconButton(
@@ -129,7 +131,7 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
                   setState(() => _searchQuery = val.trim());
                 },
                 decoration: InputDecoration(
-                  hintText: 'Medya ara (şarkı, video başlığı)...',
+                  hintText: AppStrings.get('search_media_hint', lang),
                   hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 12),
                   prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textMuted, size: 18),
                   suffixIcon: _searchQuery.isNotEmpty
@@ -162,9 +164,9 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
             child: Row(
               children: [
-                _buildFilterChip('all', 'Tümü (${provider.videos.length})'),
+                _buildFilterChip('all', '${AppStrings.get('all', lang)} (${provider.videos.length})'),
                 const SizedBox(width: 6),
-                _buildFilterChip('video', 'Video (${provider.videos.where((i) => i.isVideo).length})'),
+                _buildFilterChip('video', '${AppStrings.get('video', lang)} (${provider.videos.where((i) => i.isVideo).length})'),
                 const SizedBox(width: 6),
                 _buildFilterChip('audio', 'MP3 (${provider.videos.where((i) => i.isAudio).length})'),
               ],
@@ -194,15 +196,15 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
                       widget.onSelectVideo(0);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text('$count yeni medya dosyası listenin başına eklendi! 🎉'),
+                          content: Text('$count ${AppStrings.get('files_added_top', lang)}'),
                           backgroundColor: AppColors.tiktokCyan,
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Dosya seçilmedi veya zaten listede kayıtlı.'),
+                        SnackBar(
+                          content: Text(AppStrings.get('no_new_files', lang)),
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
@@ -210,9 +212,9 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
                   }
                 },
                 icon: const Icon(Icons.add_photo_alternate_rounded, size: 20),
-                label: const Text(
-                  'Dosyalardan MP3 & MP4 Medyaları Ekle',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                label: Text(
+                  AppStrings.get('add_media', lang),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -221,15 +223,15 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
           // Media List
           Expanded(
             child: items.isEmpty
-                ? const Center(
+                ? Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.folder_open_rounded, size: 48, color: AppColors.textMuted),
-                        SizedBox(height: 12),
+                        const Icon(Icons.folder_open_rounded, size: 48, color: AppColors.textMuted),
+                        const SizedBox(height: 12),
                         Text(
-                          'Bu filtreye uygun medya bulunamadı.',
-                          style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                          AppStrings.get('no_media_match_filter', lang),
+                          style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
                         ),
                       ],
                     ),
@@ -296,7 +298,7 @@ class _VideoLibrarySheetState extends State<VideoLibrarySheet> {
                             ),
                           ),
                           subtitle: Text(
-                            '${item.fileExtension} • ${item.isLocal ? "Yerel Depo" : "URL"} ${item.formattedSize.isNotEmpty ? "• ${item.formattedSize}" : ""}',
+                            '${item.fileExtension} • ${item.isLocal ? AppStrings.get('local_storage', lang) : "URL"} ${item.formattedSize.isNotEmpty ? "• ${item.formattedSize}" : ""}',
                             style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
                           ),
                           trailing: Row(

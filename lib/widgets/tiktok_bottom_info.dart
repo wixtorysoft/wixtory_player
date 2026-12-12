@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../localization/app_strings.dart';
 import '../models/video_item.dart';
+import '../state/video_feed_provider.dart';
 import '../theme/app_colors.dart';
 
 class TikTokBottomInfo extends StatelessWidget {
@@ -13,6 +16,7 @@ class TikTokBottomInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isAudio = video.isAudio;
+    final lang = Provider.of<VideoFeedProvider>(context).currentLanguage;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 90, 24),
@@ -59,7 +63,7 @@ class TikTokBottomInfo extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  isAudio ? 'MP3 • SES' : 'MP4 • VİDEO',
+                  isAudio ? AppStrings.get('audio_badge', lang) : AppStrings.get('video_badge', lang),
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
@@ -101,8 +105,8 @@ class TikTokBottomInfo extends StatelessWidget {
               Expanded(
                 child: Text(
                   isAudio
-                      ? 'Parça • ${video.title} (MP3)'
-                      : 'Orijinal Ses • ${video.title}',
+                      ? '${AppStrings.get('audio_track_prefix', lang)} • ${video.title} (MP3)'
+                      : '${AppStrings.get('original_sound', lang)} • ${video.title}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(

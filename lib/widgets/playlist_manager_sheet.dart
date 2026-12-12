@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../localization/app_strings.dart';
 import '../models/playlist_model.dart';
 import '../models/video_item.dart';
 import '../services/playlist_service.dart';
@@ -22,6 +23,9 @@ class PlaylistManagerSheet extends StatelessWidget {
     final descController = TextEditingController();
     int selectedColor = 0xFF00F2FE;
 
+    final provider = Provider.of<VideoFeedProvider>(context, listen: false);
+    final lang = provider.currentLanguage;
+
     final colorOptions = [
       0xFF00F2FE, // Cyan
       0xFFFF004F, // Red
@@ -40,13 +44,13 @@ class PlaylistManagerSheet extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             side: const BorderSide(color: AppColors.glassBorder),
           ),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.playlist_add_rounded, color: AppColors.tiktokCyan, size: 24),
-              SizedBox(width: 10),
+              const Icon(Icons.playlist_add_rounded, color: AppColors.tiktokCyan, size: 24),
+              const SizedBox(width: 10),
               Text(
-                'Yeni Çalma Listesi',
-                style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                AppStrings.get('new_playlist', lang),
+                style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -59,7 +63,7 @@ class PlaylistManagerSheet extends StatelessWidget {
                 autofocus: true,
                 style: const TextStyle(color: Colors.white, fontSize: 14),
                 decoration: InputDecoration(
-                  hintText: 'Liste Adı (Örn: Spor Motivasyon)',
+                  hintText: AppStrings.get('playlist_name_hint', lang),
                   hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 13),
                   filled: true,
                   fillColor: AppColors.cardDark,
@@ -78,7 +82,7 @@ class PlaylistManagerSheet extends StatelessWidget {
                 controller: descController,
                 style: const TextStyle(color: Colors.white, fontSize: 14),
                 decoration: InputDecoration(
-                  hintText: 'Açıklama (Opsiyonel)',
+                  hintText: AppStrings.get('description_optional_hint', lang),
                   hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 13),
                   filled: true,
                   fillColor: AppColors.cardDark,
@@ -89,9 +93,9 @@ class PlaylistManagerSheet extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Liste Rengi:',
-                style: TextStyle(color: AppColors.textMuted, fontSize: 12, fontWeight: FontWeight.bold),
+              Text(
+                AppStrings.get('playlist_color', lang),
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 12, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Row(
@@ -123,7 +127,7 @@ class PlaylistManagerSheet extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('İptal', style: TextStyle(color: AppColors.textMuted)),
+              child: Text(AppStrings.get('cancel', lang), style: const TextStyle(color: AppColors.textMuted)),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -134,7 +138,7 @@ class PlaylistManagerSheet extends StatelessWidget {
               onPressed: () {
                 final name = nameController.text.trim();
                 if (name.isNotEmpty) {
-                  Provider.of<VideoFeedProvider>(context, listen: false).createPlaylist(
+                  provider.createPlaylist(
                     name,
                     description: descController.text.trim(),
                     colorValue: selectedColor,
@@ -142,7 +146,7 @@ class PlaylistManagerSheet extends StatelessWidget {
                   Navigator.pop(ctx);
                 }
               },
-              child: const Text('Oluştur', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: Text(AppStrings.get('create', lang), style: const TextStyle(fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -152,6 +156,8 @@ class PlaylistManagerSheet extends StatelessWidget {
 
   void _showRenameDialog(BuildContext context, PlaylistModel playlist) {
     final controller = TextEditingController(text: playlist.name);
+    final provider = Provider.of<VideoFeedProvider>(context, listen: false);
+    final lang = provider.currentLanguage;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -160,7 +166,7 @@ class PlaylistManagerSheet extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           side: const BorderSide(color: AppColors.glassBorder),
         ),
-        title: const Text('Listeyi Yeniden Adlandır', style: TextStyle(color: Colors.white, fontSize: 16)),
+        title: Text(AppStrings.get('rename_playlist', lang), style: const TextStyle(color: Colors.white, fontSize: 16)),
         content: TextField(
           controller: controller,
           style: const TextStyle(color: Colors.white, fontSize: 14),
@@ -173,19 +179,18 @@ class PlaylistManagerSheet extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('İptal', style: TextStyle(color: AppColors.textMuted)),
+            child: Text(AppStrings.get('cancel', lang), style: const TextStyle(color: AppColors.textMuted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.tiktokCyan),
             onPressed: () {
               final newName = controller.text.trim();
               if (newName.isNotEmpty) {
-                Provider.of<VideoFeedProvider>(context, listen: false)
-                    .renamePlaylist(playlist.id, newName);
+                provider.renamePlaylist(playlist.id, newName);
                 Navigator.pop(ctx);
               }
             },
-            child: const Text('Kaydet', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            child: Text(AppStrings.get('save', lang), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -195,6 +200,7 @@ class PlaylistManagerSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<VideoFeedProvider>(context);
+    final lang = provider.currentLanguage;
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.72,
@@ -221,9 +227,9 @@ class PlaylistManagerSheet extends StatelessWidget {
               children: [
                 const Icon(Icons.queue_music_rounded, color: AppColors.tiktokCyan, size: 24),
                 const SizedBox(width: 10),
-                const Text(
-                  'Çalma Listelerim',
-                  style: TextStyle(
+                Text(
+                  AppStrings.get('my_playlists', lang),
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -254,9 +260,9 @@ class PlaylistManagerSheet extends StatelessWidget {
                 ),
                 onPressed: () => _showCreatePlaylistDialog(context),
                 icon: const Icon(Icons.add_circle_outline_rounded, size: 20),
-                label: const Text(
-                  'Yeni Liste Oluştur',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                label: Text(
+                  AppStrings.get('create_new_playlist', lang),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -344,15 +350,15 @@ class PlaylistManagerSheet extends StatelessWidget {
                               color: Color(playlist.colorValue),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Text(
-                              'Aktif',
-                              style: TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold),
+                            child: Text(
+                              AppStrings.get('active', lang),
+                              style: const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold),
                             ),
                           ),
                       ],
                     ),
                     subtitle: Text(
-                      '$itemCount Medya ${playlist.description.isNotEmpty ? '• ${playlist.description}' : ''}',
+                      '$itemCount ${AppStrings.get('media', lang)} ${playlist.description.isNotEmpty ? '• ${playlist.description}' : ''}',
                       style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -372,7 +378,7 @@ class PlaylistManagerSheet extends StatelessWidget {
                                   : AppColors.textMuted,
                               size: 22,
                             ),
-                            tooltip: 'Bu medyayı listeye ekle/çıkar',
+                            tooltip: AppStrings.get('toggle_media_in_playlist', lang),
                             onPressed: () {
                               provider.toggleItemInPlaylist(
                                 currentMediaItem!.id,
@@ -392,23 +398,23 @@ class PlaylistManagerSheet extends StatelessWidget {
                               }
                             },
                             itemBuilder: (ctx) => [
-                              const PopupMenuItem(
+                              PopupMenuItem(
                                 value: 'rename',
                                 child: Row(
                                   children: [
-                                    Icon(Icons.edit_rounded, size: 18, color: Colors.white),
-                                    SizedBox(width: 8),
-                                    Text('Yeniden Adlandır', style: TextStyle(color: Colors.white, fontSize: 13)),
+                                    const Icon(Icons.edit_rounded, size: 18, color: Colors.white),
+                                    const SizedBox(width: 8),
+                                    Text(AppStrings.get('rename', lang), style: const TextStyle(color: Colors.white, fontSize: 13)),
                                   ],
                                 ),
                               ),
-                              const PopupMenuItem(
+                              PopupMenuItem(
                                 value: 'delete',
                                 child: Row(
                                   children: [
-                                    Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.tiktokRed),
-                                    SizedBox(width: 8),
-                                    Text('Listeyi Sil', style: TextStyle(color: AppColors.tiktokRed, fontSize: 13)),
+                                    const Icon(Icons.delete_outline_rounded, size: 18, color: AppColors.tiktokRed),
+                                    const SizedBox(width: 8),
+                                    Text(AppStrings.get('delete_playlist', lang), style: const TextStyle(color: AppColors.tiktokRed, fontSize: 13)),
                                   ],
                                 ),
                               ),

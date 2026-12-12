@@ -1,8 +1,11 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:video_player/video_player.dart';
+import '../localization/app_strings.dart';
 import '../models/video_item.dart';
+import '../state/video_feed_provider.dart';
 import '../theme/app_colors.dart';
 import 'audio_visualizer_view.dart';
 import 'tiktok_video_scrubber.dart';
@@ -50,7 +53,8 @@ class _VideoPlayerItemState extends State<VideoPlayerItem> {
       if (widget.video.isLocal) {
         final file = File(widget.video.path);
         if (!await file.exists()) {
-          throw Exception('Dosya bulunamadı: ${widget.video.path}');
+          final lang = Provider.of<VideoFeedProvider>(context, listen: false).currentLanguage;
+          throw Exception('${AppStrings.get('file_not_found', lang)}: ${widget.video.path}');
         }
         _controller = VideoPlayerController.file(file);
       } else {
@@ -159,6 +163,8 @@ class _VideoPlayerItemState extends State<VideoPlayerItem> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<VideoFeedProvider>(context).currentLanguage;
+
     if (_hasError) {
       return Container(
         color: AppColors.voidDark,
@@ -170,7 +176,9 @@ class _VideoPlayerItemState extends State<VideoPlayerItem> {
               const Icon(Icons.error_outline_rounded, color: AppColors.tiktokRed, size: 54),
               const SizedBox(height: 14),
               Text(
-                widget.video.isAudio ? 'Müzik Oynatılamadı' : 'Video Oynatılamadı',
+                widget.video.isAudio
+                    ? AppStrings.get('audio_play_failed', lang)
+                    : AppStrings.get('video_play_failed', lang),
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
               ),
               const SizedBox(height: 8),
@@ -194,7 +202,7 @@ class _VideoPlayerItemState extends State<VideoPlayerItem> {
                   _initController();
                 },
                 icon: const Icon(Icons.refresh_rounded, size: 18),
-                label: const Text('Tekrar Dene'),
+                label: Text(AppStrings.get('retry', lang)),
               ),
             ],
           ),

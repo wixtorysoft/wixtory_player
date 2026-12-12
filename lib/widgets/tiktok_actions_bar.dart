@@ -1,7 +1,10 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import '../localization/app_strings.dart';
 import '../models/video_item.dart';
+import '../state/video_feed_provider.dart';
 import '../theme/app_colors.dart';
 
 class TikTokActionsBar extends StatefulWidget {
@@ -56,6 +59,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
   }
 
   void _showVolumeSheet(BuildContext context) {
+    final lang = Provider.of<VideoFeedProvider>(context, listen: false).currentLanguage;
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -91,9 +95,9 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
                       size: 24,
                     ),
                     const SizedBox(width: 10),
-                    const Text(
-                      'Ses Kontrolü',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                    Text(
+                      AppStrings.get('volume_control', lang),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                     const Spacer(),
                     Text(
@@ -162,7 +166,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
                         setSheetState(() {});
                       },
                       icon: Icon(widget.isMuted ? Icons.volume_up_rounded : Icons.volume_off_rounded, size: 18),
-                      label: Text(widget.isMuted ? 'Sesi Aç' : 'Sessize Al'),
+                      label: Text(widget.isMuted ? AppStrings.get('unmute', lang) : AppStrings.get('mute', lang)),
                     ),
                     TextButton.icon(
                       style: TextButton.styleFrom(
@@ -176,7 +180,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
                         setSheetState(() {});
                       },
                       icon: const Icon(Icons.volume_up_rounded, size: 18, color: AppColors.tiktokCyan),
-                      label: const Text('Maksimum (%100)'),
+                      label: Text(AppStrings.get('max_volume', lang)),
                     ),
                   ],
                 ),
@@ -190,6 +194,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
   }
 
   void _showInfoDialog(BuildContext context) {
+    final lang = Provider.of<VideoFeedProvider>(context, listen: false).currentLanguage;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -219,23 +224,26 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildInfoRow('Format:', widget.video.fileExtension),
+            _buildInfoRow(AppStrings.get('format', lang), widget.video.fileExtension),
             const SizedBox(height: 8),
             _buildInfoRow(
-              'Tür:',
-              widget.video.isAudio ? 'MP3 Ses Parçası 🎵' : 'MP4 Video Klibi 🎬',
+              AppStrings.get('type', lang),
+              widget.video.isAudio ? AppStrings.get('audio_track', lang) : AppStrings.get('video_clip', lang),
             ),
             const SizedBox(height: 8),
-            _buildInfoRow('Kaynak:', widget.video.isLocal ? 'Yerel Dosya Deposu' : 'Ağ Akışı (URL)'),
+            _buildInfoRow(
+              AppStrings.get('source', lang),
+              widget.video.isLocal ? AppStrings.get('local_storage', lang) : AppStrings.get('network_stream', lang),
+            ),
             const SizedBox(height: 8),
             if (widget.video.fileSizeBytes > 0) ...[
-              _buildInfoRow('Boyut:', widget.video.formattedSize),
+              _buildInfoRow(AppStrings.get('size', lang), widget.video.formattedSize),
               const SizedBox(height: 8),
             ],
             const SizedBox(height: 4),
-            const Text(
-              'Dosya Yolu:',
-              style: TextStyle(fontSize: 12, color: AppColors.textMuted, fontWeight: FontWeight.w600),
+            Text(
+              AppStrings.get('file_path', lang),
+              style: const TextStyle(fontSize: 12, color: AppColors.textMuted, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Container(
@@ -255,7 +263,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Kapat', style: TextStyle(color: AppColors.tiktokCyan)),
+            child: Text(AppStrings.get('close', lang), style: const TextStyle(color: AppColors.tiktokCyan)),
           ),
         ],
       ),
@@ -280,25 +288,27 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
 
   @override
   Widget build(BuildContext context) {
+    final lang = Provider.of<VideoFeedProvider>(context).currentLanguage;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // 1. Playlists Management Launcher ("Listeler")
+        // 1. Playlists Management Launcher
         _buildActionButton(
           icon: Icons.playlist_play_rounded,
           iconColor: AppColors.tiktokCyan,
-          label: 'Listeler',
+          label: AppStrings.get('playlists', lang),
           onTap: widget.onOpenPlaylists,
         ),
         const SizedBox(height: 14),
 
-        // 4. Aspect Ratio / Fit Mode Toggle (Sığdır / Doldur)
+        // 4. Aspect Ratio / Fit Mode Toggle (Fit / Fill)
         if (!widget.video.isAudio) ...[
           _buildActionButton(
             icon: widget.isFitContain ? Icons.fit_screen_rounded : Icons.crop_free_rounded,
             iconColor: widget.isFitContain ? AppColors.tiktokCyan : Colors.white,
-            label: widget.isFitContain ? 'Sığdır' : 'Doldur',
+            label: widget.isFitContain ? AppStrings.get('fit', lang) : AppStrings.get('fill', lang),
             onTap: () {
               HapticFeedback.selectionClick();
               widget.onToggleFitMode();
@@ -313,7 +323,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
               ? Icons.volume_off_rounded
               : (widget.volume < 0.5 ? Icons.volume_down_rounded : Icons.volume_up_rounded),
           iconColor: widget.isMuted ? AppColors.tiktokRed : Colors.white,
-          label: widget.isMuted ? 'Sessiz' : '%${(widget.volume * 100).round()}',
+          label: widget.isMuted ? AppStrings.get('muted', lang) : '%${(widget.volume * 100).round()}',
           onTap: () => _showVolumeSheet(context),
         ),
         const SizedBox(height: 14),
@@ -334,7 +344,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
         _buildActionButton(
           icon: Icons.video_library_rounded,
           iconColor: Colors.white,
-          label: 'Akış',
+          label: AppStrings.get('feed', lang),
           onTap: widget.onOpenLibrary,
         ),
         const SizedBox(height: 14),
@@ -343,7 +353,7 @@ class _TikTokActionsBarState extends State<TikTokActionsBar>
         _buildActionButton(
           icon: Icons.info_outline_rounded,
           iconColor: Colors.white,
-          label: 'Detay',
+          label: AppStrings.get('details', lang),
           onTap: () => _showInfoDialog(context),
         ),
         const SizedBox(height: 16),

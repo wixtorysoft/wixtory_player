@@ -409,7 +409,7 @@ class _TikTokFeedScreenState extends State<TikTokFeedScreen> {
                             ConstrainedBox(
                               constraints: const BoxConstraints(maxWidth: 130),
                               child: Text(
-                                activePlaylist?.name ?? 'Çalma Listesi',
+                                activePlaylist?.name ?? AppStrings.get('playlist', lang),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
